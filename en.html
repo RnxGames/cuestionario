@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Questionnaire to Build an App</title>
+  <meta name="description" content="Detailed questionnaire to understand what kind of app a business needs." />
+  <style>
+    :root {
+      --bg: #f7f5f0;
+      --card: #ffffff;
+      --text: #1f2933;
+      --muted: #6b7280;
+      --line: #e5e0d8;
+      --accent: #1f2933;
+      --accent-soft: #ece7dc;
+      --shadow: 0 20px 50px rgba(31, 41, 51, 0.08);
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(236, 231, 220, 0.95), transparent 35%),
+        linear-gradient(180deg, #fbfaf7 0%, var(--bg) 48%, #f2eee7 100%);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .page {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 36px 0 80px;
+    }
+
+    .hero {
+      min-height: 72vh;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 32px;
+      align-items: center;
+      padding: 48px 0 36px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.66);
+      color: var(--muted);
+      font-size: 13px;
+      letter-spacing: 0.02em;
+    }
+
+    .eyebrow span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    h1 {
+      margin: 24px 0 18px;
+      font-size: clamp(40px, 7vw, 78px);
+      line-height: 0.94;
+      letter-spacing: -0.07em;
+      max-width: 820px;
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 640px;
+      color: var(--muted);
+      font-size: clamp(17px, 2vw, 20px);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    .button {
+      appearance: none;
+      border: 0;
+      cursor: pointer;
+      border-radius: 999px;
+      padding: 14px 20px;
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-1px);
+    }
+
+    .button.primary {
+      color: white;
+      background: var(--accent);
+      box-shadow: 0 14px 30px rgba(31, 41, 51, 0.18);
+    }
+
+    .button.secondary {
+      color: var(--accent);
+      background: rgba(255, 255, 255, 0.76);
+      border: 1px solid var(--line);
+    }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(229, 224, 216, 0.95);
+      border-radius: 34px;
+      box-shadow: var(--shadow);
+      padding: 18px;
+      backdrop-filter: blur(18px);
+    }
+
+    .phone-preview {
+      border-radius: 28px;
+      background: #111827;
+      padding: 14px;
+      min-height: 560px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .phone-screen {
+      border-radius: 22px;
+      min-height: 532px;
+      background: linear-gradient(180deg, #fff 0%, #faf8f3 100%);
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mini-status {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #111827;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 36px;
+    }
+
+    .mini-pill {
+      width: 86px;
+      height: 25px;
+      background: #111827;
+      border-radius: 999px;
+      position: absolute;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .preview-title {
+      font-size: 28px;
+      line-height: 1;
+      letter-spacing: -0.05em;
+      margin: 0 0 12px;
+    }
+
+    .preview-text {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0 0 22px;
+    }
+
+    .preview-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+      border-bottom: 1px solid #ece7dc;
+      font-size: 14px;
+      color: #374151;
+    }
+
+    .preview-item strong {
+      color: #111827;
+    }
+
+    .preview-badge {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #111827;
+    }
+
+    .floating-note {
+      position: absolute;
+      right: 18px;
+      bottom: 22px;
+      left: 18px;
+      padding: 16px;
+      border-radius: 18px;
+      background: #111827;
+      color: white;
+      font-size: 13px;
+      box-shadow: 0 18px 35px rgba(0, 0, 0, 0.2);
+    }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin: 18px 0 44px;
+    }
+
+    .info-card {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .info-card h3 {
+      margin: 0 0 8px;
+      letter-spacing: -0.03em;
+      font-size: 18px;
+    }
+
+    .info-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .progress-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      margin-bottom: 22px;
+      padding: 10px 0;
+      background: linear-gradient(180deg, rgba(247, 245, 240, 0.95), rgba(247, 245, 240, 0.74));
+      backdrop-filter: blur(14px);
+    }
+
+    .progress-shell {
+      height: 10px;
+      background: rgba(31, 41, 51, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(31, 41, 51, 0.05);
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.2s ease;
+    }
+
+    form {
+      display: grid;
+      gap: 18px;
+    }
+
+    .section {
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      box-shadow: 0 14px 38px rgba(31, 41, 51, 0.05);
+      padding: clamp(22px, 3vw, 34px);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    .section-number {
+      flex: 0 0 auto;
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 900;
+    }
+
+    .section h2 {
+      margin: 0;
+      font-size: clamp(24px, 3vw, 34px);
+      line-height: 1.05;
+      letter-spacing: -0.05em;
+    }
+
+    .section-description {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 720px;
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .field {
+      display: grid;
+      gap: 8px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label,
+    .label {
+      font-weight: 800;
+      font-size: 14px;
+      color: #293241;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="url"],
+    input[type="tel"],
+    textarea,
+    select {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 16px;
+      padding: 14px 14px;
+      color: var(--text);
+      font: inherit;
+      outline: none;
+      transition: border 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    textarea {
+      min-height: 118px;
+      resize: vertical;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      border-color: rgba(31, 41, 51, 0.45);
+      box-shadow: 0 0 0 4px rgba(31, 41, 51, 0.08);
+    }
+
+    .helper {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .options.three {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .choice {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 13px 14px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.72);
+      cursor: pointer;
+      transition: transform 0.2s ease, border 0.2s ease, background 0.2s ease;
+      font-weight: 650;
+      font-size: 14px;
+      min-height: 52px;
+    }
+
+    .choice:hover {
+      transform: translateY(-1px);
+      border-color: rgba(31, 41, 51, 0.28);
+      background: white;
+    }
+
+    .choice input {
+      margin-top: 3px;
+      accent-color: var(--accent);
+      flex: 0 0 auto;
+    }
+
+    .choice span small {
+      display: block;
+      color: var(--muted);
+      font-weight: 500;
+      margin-top: 2px;
+      line-height: 1.35;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--line);
+      margin: 24px 0;
+    }
+
+    .actions-panel {
+      background: #111827;
+      color: white;
+      border-radius: 30px;
+      padding: clamp(22px, 3vw, 34px);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 18px;
+      align-items: center;
+      margin-top: 8px;
+      box-shadow: 0 24px 60px rgba(17, 24, 39, 0.18);
+    }
+
+    .actions-panel h2 {
+      margin: 0 0 8px;
+      font-size: clamp(24px, 3vw, 36px);
+      letter-spacing: -0.05em;
+      line-height: 1;
+    }
+
+    .actions-panel p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.72);
+      max-width: 740px;
+    }
+
+    .action-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+
+    .button.light {
+      color: #111827;
+      background: white;
+    }
+
+    .button.dark-outline {
+      color: white;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%) translateY(20px);
+      opacity: 0;
+      background: #111827;
+      color: white;
+      padding: 13px 18px;
+      border-radius: 999px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.24);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 99;
+      font-size: 14px;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    footer {
+      color: var(--muted);
+      text-align: center;
+      padding: 38px 0 0;
+      font-size: 14px;
+    }
+
+    .lang-toggle {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+      box-shadow: 0 8px 20px rgba(31, 41, 51, 0.08);
+      backdrop-filter: blur(10px);
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+
+      .phone-preview {
+        min-height: 460px;
+      }
+
+      .phone-screen {
+        min-height: 430px;
+      }
+
+      .intro-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .field-grid,
+      .options,
+      .options.three,
+      .actions-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .action-buttons {
+        justify-content: stretch;
+      }
+
+      .action-buttons .button {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .page {
+        width: min(100% - 22px, 1120px);
+        padding-top: 18px;
+      }
+
+      .hero {
+        padding-top: 24px;
+      }
+
+      h1 {
+        font-size: clamp(42px, 14vw, 62px);
+      }
+
+      .section-header {
+        flex-direction: column-reverse;
+      }
+
+      .section,
+      .actions-panel {
+        border-radius: 22px;
+      }
+
+      .phone-preview {
+        padding: 10px;
+        border-radius: 26px;
+      }
+
+      .phone-screen {
+        padding: 20px;
+      }
+    }
+
+    @media print {
+      body {
+        background: white;
+      }
+      .hero-card,
+      .progress-wrap,
+      .hero-actions,
+      .actions-panel,
+      .lang-toggle,
+      footer {
+        display: none;
+      }
+      .hero {
+        min-height: auto;
+        display: block;
+      }
+      .section {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="lang-toggle" href="index.html">Español</a>
+  <main class="page">
+    <section class="hero">
+      <div>
+        <div class="eyebrow"><span></span> Initial questionnaire to build an app</div>
+        <h1>Define the ideal app for your business.</h1>
+        <p>
+          This form helps understand what someone needs before starting an app: features, customers, design, content, sales, bookings, photos, location, notifications, admin panel, and more.
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" href="#formulario">Start questionnaire</a>
+          <button class="button secondary" type="button" id="printTop">Print or save as PDF</button>
+        </div>
+      </div>
+
+      <div class="hero-card" aria-hidden="true">
+        <div class="phone-preview">
+          <div class="phone-screen">
+            <div class="mini-pill"></div>
+            <div class="mini-status"><span>9:41</span><span>● ● ●</span></div>
+            <h2 class="preview-title">Your idea, well organized.</h2>
+            <p class="preview-text">Answer from your phone and generate a summary to send easily.</p>
+            <div class="preview-item"><strong>Business</strong><span class="preview-badge"></span></div>
+            <div class="preview-item"><strong>Features</strong><span class="preview-badge"></span></div>
+            <div class="preview-item"><strong>Photos & camera</strong><span class="preview-badge"></span></div>
+            <div class="preview-item"><strong>Payments & bookings</strong><span class="preview-badge"></span></div>
+            <div class="preview-item"><strong>Design</strong><span class="preview-badge"></span></div>
+            <div class="floating-note">Minimalist, clear, and designed for people who don't know where to start.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="intro-grid" aria-label="Questionnaire benefits">
+      <article class="info-card">
+        <h3>No technical jargon</h3>
+        <p>The person can answer in their own words, even without knowing anything about apps.</p>
+      </article>
+      <article class="info-card">
+        <h3>Very detailed</h3>
+        <p>Includes modern options: camera, maps, payments, bookings, notifications, profiles, and admin panel.</p>
+      </article>
+      <article class="info-card">
+        <h3>Ready to share</h3>
+        <p>At the end, they can copy or download their answers to send them in a message.</p>
+      </article>
+    </section>
+
+    <div class="progress-wrap" aria-label="Form progress">
+      <div class="progress-shell"><div class="progress-bar" id="progressBar"></div></div>
+    </div>
+
+    <form id="formulario" autocomplete="on">
+      <section class="section">
+        <div class="section-header">
+          <div>
+            <h2>Business information</h2>
+            <p class="section-description">First we need to understand what the business does, how it sells, and how it communicates with its customers.</p>
+          </div>
+          <div class="section-number">1</div>
+        </div>
+
+        <div class="field-grid">
+          <div class="field">
+            <label for="businessName">Business name</label>
+            <input id="businessName" name="Business name" type="text" placeholder="Example: Bella Nails Studio" />
+          </div>
+          <div class="field">
+            <label for="ownerName">Contact person's name</label>
+            <input id="ownerName" name="Contact person" type="text" placeholder="First and last name" />
+          </div>
+          <div class="field">
+            <label for="businessType">Type of business</label>
+            <input id="businessType" name="Type of business" type="text" placeholder="Restaurant, salon, store, clinic, services, etc." />
+          </div>
+          <div class="field">
+            <label for="location">City or area where you work</label>
+            <input id="location" name="City or area" type="text" placeholder="Example: Newark, NJ / multiple cities / online" />
+          </div>
+          <div class="field full">
+            <label for="businessDescription">Briefly explain what your business does</label>
+            <textarea id="businessDescription" name="Business description" placeholder="Tell us what you sell, what services you offer, and what problem you solve for your customers."></textarea>
+          </div>
+          <div class="field full">
+            <label for="links">Social media, current website, or important links</label>
+            <textarea id="links" name="Social media or links" placeholder="Instagram, Facebook, TikTok, website, Google Business, catalog, etc."></textarea>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-header">
+          <div>
+            <h2>Main goal of the app</h2>
+            <p class="section-description">Not all apps serve the same purpose. Check everything you'd like to achieve.</p>
+          </div>
+          <div class="section-number">2</div>
+        </div>
+
+        <div class="field full">
+          <div class="label">What do you want the app for?</div>
+          <div class="options three">
+            <label class="choice"><input type="checkbox" name="Goals" value="Sell products" /><span>Sell products<small>Catalog, cart, payments, orders.</small></span></label>
+            <label class="choice"><input type="checkbox" name="Goals" value="Show services" /><span>Show services<small>Services, prices, packages, benefits.</small></span></label>
+            <label class="choice"><input type="checkbox" name="Goals" value="Bookings or appointments" /><span>Bookings or appointments<small>Schedule, hours, availability.</small></span></label>
+            <label class="choice"><input type="checkbox" name="Goals" value="Receive orders" /><span>Receive orders<small>Delivery, pickup, custom orders.</small></span></label>
+            <label class="choice"><input type="checkbox" name="Goals" value="Build customer loyalty" /><span>Build customer loyalty<small>Points, rewards, coupons.</small></span></label>
+            <label class="choice"><input type="checkbox" name="Goals" value="Send promotions" /><span>Send promotions<small>Notifications, offers, campaigns.</small></span></label>
+            <label class="choice"><input type="checkbox" name="Goals" value="Build a community" /><span>Build a community<small>Profiles, posts, comments.</small></span></label>
+            <label class="choice"><input type="checkbox" name="Goals" value="Automate internal processes" /><span>Automate internal processes<small>Customers, orders, employees, reports.</small></span></label>
+            <label class="choice"><input type="checkbox" name="Goals" value="Provide information" /><span>Provide information<small>Hours, location, FAQs.</small></span></label>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="field-grid">
+          <div class="field full">
+            <label for="mainGoal">In one sentence, what should the app achieve?</label>
+            <textarea id="mainGoal" name="Main goal in one sentence" placeholder="Example: I want my customers to be able to see my services, book appointments, and pay from their phone."></textarea>
+          </div>
+          <div class="field full">
+            <label for="problem">What problem do you want the app to solve?</label>
+            <textarea id="problem" name="Problem the app would solve" placeholder="Example: I lose orders over WhatsApp, my customers don't know my prices, I want to organize appointments, etc."></textarea>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-header">
+          <div>
+            <h2>Customers and users</h2>
+            <p class="section-description">An app should be designed with the person who will use it in mind, and how easy it should be for them.</p>
+          </div>
+          <div class="section-number">3</div>
+        </div>
+
+        <div class="field-grid">
+          <div class="field full">
+            <label for="audience">Who would use the app?</label>
+            <textarea id="audience" name="App users" placeholder="Example: current customers, new customers, patients, students, members, employees, delivery drivers, salespeople, etc."></textarea>
+          </div>
+          <div class="field full">
+            <div class="label">What devices do you think your customers use?</div>
+            <div class="options three">
+              <label class="choice"><input type="checkbox" name="Customer devices" value="iPhone" /><span>iPhone</span></label>
+              <label class="choice"><input type="checkbox" name="Customer devices" value="Android" /><span>Android</span></label>
+              <label class="choice"><input type="checkbox" name="Customer devices" value="Tablet / iPad" /><span>Tablet / iPad</span></label>
+              <label class="choice"><input type="checkbox" name="Customer devices" value="Computer" /><span>Computer</span></label>
+              <label class="choice"><input type="checkbox" name="Customer devices" value="Not sure" /><span>Not sure</span></label>
+            </div>
+          </div>
+          <div class="field full">
+            <label for="customerJourney">Describe how a customer buys or orders something today</label>
+            <textarea id="customerJourney" name="How the customer currently buys or orders" placeholder="Example: they message me on WhatsApp, I send photos, they ask the price, confirm, pay via Zelle, and then pick up."></textarea>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-header">
+          <div>
+            <h2>Type of app you might need</h2>
+            <p class="section-description">Check the ideas that resemble what you want. It can be a mix of several.</p>
+          </div>
+          <div class="section-number">4</div>
+        </div>
+
+        <div class="options">
+          <label class="choice"><input type="checkbox" name="App type" value="Digital catalog" /><span>Digital catalog<small>Products or services with photos, details, and prices.</small></span></label>
+          <label class="choice"><input type="checkbox" name="App type" value="Online store" /><span>Online store<small>Cart, payments, orders, and confirmations.</small></span></label>
+          <label class="choice"><input type="checkbox" name="App type" value="Bookings and appointments" /><span>Bookings and appointments<small>Schedule, availability, reminders.</small></span></label>
+          <label class="choice"><input type="checkbox" name="App type" value="Restaurant / menu" /><span>Restaurant / menu<small>Menu, orders, pickup, delivery.</small></span></label>
+          <label class="choice"><input type="checkbox" name="App type" value="Professional services" /><span>Professional services<small>Portfolio, quotes, requests.</small></span></label>
+          <label class="choice"><input type="checkbox" name="App type" value="Education or courses" /><span>Education or courses<small>Classes, videos, progress, materials.</small></span></label>
+          <label class="choice"><input type="checkbox" name="App type" value="Community or membership" /><span>Community or membership<small>Users, private content, posts.</small></span></label>
+          <label class="choice"><input type="checkbox" name="App type" value="Internal app for employees" /><span>Internal app<small>Tasks, reports, operations control.</small></span></label>
+          <label class="choice"><input type="checkbox" name="App type" value="Marketplace" /><span>Marketplace<small>Multiple sellers, products, or suppliers.</small></span></label>
+          <label class="choice"><input type="checkbox" name="App type" value="Delivery or logistics" /><span>Delivery or logistics<small>Orders, routes, tracking, statuses.</small></span></label>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-header">
+          <div>
+            <h2>Essential features</h2>
+            <p class="section-description">These are common features a modern app can have.</p>
+          </div>
+          <div class="section-number">5</div>
+        </div>
+
+        <div class="options three">
+          <label class="choice"><input type="checkbox" name="Essential features" value="Home screen" /><span>Home screen<small>Business presentation and main buttons.</small></span></label>
+          <label class="choice"><input type="checkbox" name="Essential features" value="User registration" /><span>User registration<small>Create an account with email, phone, or social media.</small></span></label>
+          <label class="choice"><input type="checkbox" name="Essential features" value="Social login" /><span>Social login<small>Google, Apple, Facebook, or other options.</small></span></label>
+          <label class="choice"><input type="checkbox" name="Essential features" value="User profiles" /><span>Profiles<small>Name, photo, history, preferences.</small></span></label>
+          <label class="choice"><input type="checkbox" name="Essential features" value="Catalog" /><span>Catalog<small>Products, services, categories, and filters.</small></span></label>
+          <label class="choice"><input type="checkbox" name="Essential features" value="Search" /><span>Search<small>Search products, services, or information.</small></span></label>
+          <label class="choice"><input type="checkbox" name="Essential features" value="Favorites" /><span>Favorites<small>Save products, services, or content.</small></span></label>
+          <label class="choice"><input type="checkbox" name="Essential features" value="Cart" /><span>Cart<small>Add products before purchasing.</small></span></label>
+          <label class="choice"><input type="checkbox" name="Essential features" value="History" /><span>History<small>Past orders, appointments, purchases, or activities.</small></span></label>
+          <label class="choice"><input type="checkbox" name="Essential features" value="Reviews" /><span>Reviews<small>Opinions, ratings, and testimonials.</small></span></label>
+          <label class="choice"><input type="checkbox" name="Essential features" value="FAQ" /><span>FAQ<small>Frequently asked questions and quick help.</small></span></label>
+          <label class="choice"><input type="checkbox" name="Essential features" value="Guest mode" /><span>Guest mode<small>Use parts of the app without registering.</small></span></label>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="field full">
+          <label for="topFeatures">What would be the top 5 most important features?</label>
+          <textarea id="topFeatures" name="Top 5 most important features" placeholder="1.&#10;2.&#10;3.&#10;4.&#10;5."></textarea>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-header">
+          <div>
+            <h2>Photos, camera, videos, and files</h2>
+            <p class="section-description">An app can use the phone's camera for many things: uploading photos, scanning, verifying jobs, reading documents, or creating content.</p>
+          </div>
+          <div class="section-number">6</div>
+        </div>
+
+        <div class="options">
+          <label class="choice"><input type="checkbox" name="Camera and media" value="Take photos from the app" /><span>Take photos from the app<small>The user can open the camera inside the app.</small></span></label>
+          <label class="choice"><input type="checkbox" name="Camera and media" value="Upload photos from the gallery" /><span>Upload photos from the gallery<small>Choose images saved on the phone.</small></span></label>
+          <label class="choice"><input type="checkbox" name="Camera and media" value="Crop or edit photos" /><span>Crop or edit photos<small>Crop, rotate, adjust, or preview images.</small></span></label>
+          <label class="choice"><input type="checkbox" name="Camera and media" value="Before and after photos" /><span>Before and after photos<small>Ideal for services, jobs, cleaning, beauty, repairs.</small></span></label>
+          <label class="choice"><input type="checkbox" name="Camera and media" value="Photo verification" /><span>Photo verification<small>Confirm delivery, attendance, identity, or job status.</small></span></label>
+          <label class="choice"><input type="checkbox" name="Camera and media" value="Scan QR codes" /><span>Scan QR codes<small>Coupons, tickets, check-in, payments, or access.</small></span></label>
+          <label class="choice"><input type="checkbox" name="Camera and media" value="Scan barcodes" /><span>Scan barcodes<small>Inventory, products, warehouse, or prices.</small></span></label>
+          <label class="choice"><input type="checkbox" name="Camera and media" value="Read text from an image" /><span>Read text from an image<small>OCR for documents, receipts, labels, or forms.</small></span></label>
+          <label class="choice"><input type="checkbox" name="Camera and media" value="Upload documents" /><span>Upload documents<small>PDF, receipts, contracts, IDs, files.</small></span></label>
+          <label class="choice"><input type="checkbox" name="Camera and media" value="Record videos" /><span>Record videos<small>Testimonials, reports, evidence, or content.</small></span></label>
+          <label class="choice"><input type="checkbox" name="Camera and media" value="Upload videos" /><span>Upload videos<small>Videos from the user's gallery.</small></span></label>
+          <label class="choice"><input type="checkbox" name="Camera and media" value="Record audio" /><span>Record audio<small>Voice notes, quick reports, or messages.</small></span></label>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="field full">
+          <label for="mediaUse">What would you like to use photos, videos, or files for in the app?</label>
+          <textarea id="mediaUse" name="Use of photos, videos, or files" placeholder="Example: customers upload photos to get a quote, employees take photos of finished work, users scan a QR code to enter, etc."></textarea>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-header">
+          <div>
+            <h2>Sales, orders, payments, and bookings</h2>
+            <p class="section-description">Check what the business might need if it wants to sell, take bookings, or receive requests from the app.</p>
+          </div>
+          <div class="section-number">7</div>
+        </div>
+
+        <div class="options">
+          <label class="choice"><input type="checkbox" name="Sales and bookings" value="Shopping cart" /><span>Shopping cart<small>Add several products before paying.</small></span></label>
+          <label class="choice"><input type="checkbox" name="Sales and bookings" value="Card payments" /><span>Card payments<small>Direct payment inside the app.</small></span></label>
+          <label class="choice"><input type="checkbox" name="Sales and bookings" value="Apple Pay / Google Pay" /><span>Apple Pay / Google Pay<small>Quick payments from the phone.</small></span></label>
+          <label class="choice"><input type="checkbox" name="Sales and bookings" value="External payments" /><span>External payments<small>Zelle, Cash App, transfer, cash, or others.</small></span></label>
+          <label class="choice"><input type="checkbox" name="Sales and bookings" value="Quotes" /><span>Quotes<small>The customer requests a price based on their needs.</small></span></label>
+          <label class="choice"><input type="checkbox" name="Sales and bookings" value="Custom orders" /><span>Custom orders<small>The customer chooses options, sizes, extras, or instructions.</small></span></label>
+          <label class="choice"><input type="checkbox" name="Sales and bookings" value="Book a date and time" /><span>Book a date and time<small>Schedule for appointments, classes, services, or events.</small></span></label>
+          <label class="choice"><input type="checkbox" name="Sales and bookings" value="Automatic confirmation" /><span>Automatic confirmation<small>Message to the customer when they book or buy.</small></span></label>
+          <label class="choice"><input type="checkbox" name="Sales and bookings" value="Reminders" /><span>Reminders<small>Before an appointment, delivery, or event.</small></span></label>
+          <label class="choice"><input type="checkbox" name="Sales and bookings" value="Coupons" /><span>Coupons<small>Discounts, promo codes, and offers.</small></span></label>
+          <label class="choice"><input type="checkbox" name="Sales and bookings" value="Memberships" /><span>Memberships<small>Special access, benefits, or private content.</small></span></label>
+          <label class="choice"><input type="checkbox" name="Sales and bookings" value="Invoices or receipts" /><span>Invoices or receipts<small>Confirmations, proofs, and purchase details.</small></span></label>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="field-grid">
+          <div class="field full">
+            <label for="sellingDetails">If you sell products or services, describe how it should work</label>
+            <textarea id="sellingDetails" name="How sales or bookings should work" placeholder="Example: the customer chooses the service, picks a date, pays a deposit, and gets a confirmation."></textarea>
+          </div>
+          <div class="field full">
+            <label for="orderStates">What statuses should an order, appointment, or request have?</label>
+            <textarea id="orderStates" name="Order, appointment, or request statuses" placeholder="Example: received, confirmed, in preparation, ready, delivered, cancelled."></textarea>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-header">
+          <div>
+            <h2>Location, maps, and mobility</h2>
+            <p class="section-description">Ideal for businesses with delivery, service areas, home visits, physical stores, or routes.</p>
+          </div>
+          <div class="section-number">8</div>
+        </div>
+
+        <div class="options">
+          <label class="choice"><input type="checkbox" name="Location and maps" value="Show business location" /><span>Show business location<small>Address, map, and a button to open GPS.</small></span></label>
+          <label class="choice"><input type="checkbox" name="Location and maps" value="Use the user's GPS" /><span>Use the user's GPS<small>Detect the customer's approximate location.</small></span></label>
+          <label class="choice"><input type="checkbox" name="Location and maps" value="Service areas" /><span>Service areas<small>Define areas where the business operates.</small></span></label>
+          <label class="choice"><input type="checkbox" name="Location and maps" value="Delivery" /><span>Delivery<small>Address, instructions, fee, and tracking.</small></span></label>
+          <label class="choice"><input type="checkbox" name="Location and maps" value="Pickup" /><span>Pickup<small>Customer picks up at the store or a specific point.</small></span></label>
+          <label class="choice"><input type="checkbox" name="Location and maps" value="Real-time tracking" /><span>Real-time tracking<small>See where the order, technician, or driver is.</small></span></label>
+          <label class="choice"><input type="checkbox" name="Location and maps" value="Routes for employees" /><span>Routes for employees<small>Order visits, deliveries, or jobs by zone.</small></span></label>
+          <label class="choice"><input type="checkbox" name="Location and maps" value="Location check-in" /><span>Location check-in<small>Confirm someone arrived at a place.</small></span></label>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="field full">
+          <label for="locationDetails">Describe how location should be used in the app</label>
+          <textarea id="locationDetails" name="Use of location and maps" placeholder="Example: I need to know if the customer is within my delivery zone, or have the employee confirm they arrived at the location."></textarea>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-header">
+          <div>
+            <h2>Communication with customers</h2>
+            <p class="section-description">An app can help respond, notify, remind, and keep customers engaged.</p>
+          </div>
+          <div class="section-number">9</div>
+        </div>
+
+        <div class="options">
+          <label class="choice"><input type="checkbox" name="Communication" value="Push notifications" /><span>Push notifications<small>Messages that appear on the phone.</small></span></label>
+          <label class="choice"><input type="checkbox" name="Communication" value="Automatic email" /><span>Automatic email<small>Confirmations, receipts, updates.</small></span></label>
+          <label class="choice"><input type="checkbox" name="Communication" value="SMS" /><span>SMS<small>Reminders or alerts via text message.</small></span></label>
+          <label class="choice"><input type="checkbox" name="Communication" value="WhatsApp" /><span>WhatsApp<small>Button to message or share information.</small></span></label>
+          <label class="choice"><input type="checkbox" name="Communication" value="In-app chat" /><span>In-app chat<small>Customer and business message each other within the app.</small></span></label>
+          <label class="choice"><input type="checkbox" name="Communication" value="Support or tickets" /><span>Support or tickets<small>Help requests organized by status.</small></span></label>
+          <label class="choice"><input type="checkbox" name="Communication" value="Announcements" /><span>Announcements<small>News, schedule changes, promotions.</small></span></label>
+          <label class="choice"><input type="checkbox" name="Communication" value="Segmented messages" /><span>Segmented messages<small>Send messages to specific customer groups.</small></span></label>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="field full">
+          <label for="communicationDetails">What kind of messages would you like to send or receive?</label>
+          <textarea id="communicationDetails" name="Messages and communication" placeholder="Example: confirm appointments, announce promotions, answer questions, send order updates."></textarea>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-header">
+          <div>
+            <h2>Administration and internal control</h2>
+            <p class="section-description">Many apps need a panel so the owner or employees can change content and review information.</p>
+          </div>
+          <div class="section-number">10</div>
+        </div>
+
+        <div class="field full">
+          <div class="label">What would you like to be able to manage?</div>
+          <div class="options">
+            <label class="choice"><input type="checkbox" name="Admin panel" value="Products" /><span>Products<small>Create, edit, hide, and organize products.</small></span></label>
+            <label class="choice"><input type="checkbox" name="Admin panel" value="Services" /><span>Services<small>Edit services, packages, duration, or availability.</small></span></label>
+            <label class="choice"><input type="checkbox" name="Admin panel" value="Prices" /><span>Prices<small>Change prices, discounts, or promotions.</small></span></label>
+            <label class="choice"><input type="checkbox" name="Admin panel" value="Photos and content" /><span>Photos and content<small>Update images, text, banners, and sections.</small></span></label>
+            <label class="choice"><input type="checkbox" name="Admin panel" value="Orders" /><span>Orders<small>View, accept, change status, or cancel orders.</small></span></label>
+            <label class="choice"><input type="checkbox" name="Admin panel" value="Appointments" /><span>Appointments<small>Confirm, move, cancel, or block time slots.</small></span></label>
+            <label class="choice"><input type="checkbox" name="Admin panel" value="Customers" /><span>Customers<small>View data, history, notes, and preferences.</small></span></label>
+            <label class="choice"><input type="checkbox" name="Admin panel" value="Employees" /><span>Employees<small>Roles, permissions, tasks, and assignments.</small></span></label>
+            <label class="choice"><input type="checkbox" name="Admin panel" value="Reports" /><span>Reports<small>Sales, appointments, activity, popular products.</small></span></label>
+            <label class="choice"><input type="checkbox" name="Admin panel" value="Inventory" /><span>Inventory<small>Stock, availability, alerts, and movements.</small></span></label>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="field-grid">
+          <div class="field full">
+            <div class="label">Who should use the admin panel?</div>
+            <div class="options three">
+              <label class="choice"><input type="checkbox" name="Panel users" value="Owner" /><span>Owner</span></label>
+              <label class="choice"><input type="checkbox" name="Panel users" value="Manager" /><span>Manager</span></label>
+              <label class="choice"><input type="checkbox" name="Panel users" value="Employees" /><span>Employees</span></label>
+              <label class="choice"><input type="checkbox" name="Panel users" value="Delivery drivers" /><span>Delivery drivers</span></label>
+              <label class="choice"><input type="checkbox" name="Panel users" value="Suppliers" /><span>Suppliers</span></label>
+              <label class="choice"><input type="checkbox" name="Panel users" value="Not sure" /><span>Not sure</span></label>
+            </div>
+          </div>
+          <div class="field full">
+            <label for="adminDetails">Explain what things you need to change or control yourself</label>
+            <textarea id="adminDetails" name="Administration details" placeholder="Example: I want to change prices, upload photos, view orders, assign employees, and send promotions."></textarea>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-header">
+          <div>
+            <h2>Content, brand, and design</h2>
+            <p class="section-description">This helps define the visual style and what materials already exist.</p>
+          </div>
+          <div class="section-number">11</div>
+        </div>
+
+        <div class="field-grid">
+          <div class="field full">
+            <div class="label">What style would you like?</div>
+            <div class="options three">
+              <label class="choice"><input type="checkbox" name="Visual style" value="Minimalist" /><span>Minimalist</span></label>
+              <label class="choice"><input type="checkbox" name="Visual style" value="Elegant" /><span>Elegant</span></label>
+              <label class="choice"><input type="checkbox" name="Visual style" value="Modern" /><span>Modern</span></label>
+              <label class="choice"><input type="checkbox" name="Visual style" value="Colorful" /><span>Colorful</span></label>
+              <label class="choice"><input type="checkbox" name="Visual style" value="Professional" /><span>Professional</span></label>
+              <label class="choice"><input type="checkbox" name="Visual style" value="Premium / luxury" /><span>Premium / luxury</span></label>
+              <label class="choice"><input type="checkbox" name="Visual style" value="Youthful" /><span>Youthful</span></label>
+              <label class="choice"><input type="checkbox" name="Visual style" value="Fun" /><span>Fun</span></label>
+              <label class="choice"><input type="checkbox" name="Visual style" value="Very simple" /><span>Very simple</span></label>
+            </div>
+          </div>
+          <div class="field">
+            <label for="brandColors">Brand colors</label>
+            <input id="brandColors" name="Brand colors" type="text" placeholder="Example: black, gold, white" />
+          </div>
+          <div class="field">
+            <label for="languages">App languages</label>
+            <input id="languages" name="Languages" type="text" placeholder="Spanish, English, both, other" />
+          </div>
+          <div class="field full">
+            <label for="assetsReady">What materials do you already have?</label>
+            <textarea id="assetsReady" name="Available materials" placeholder="Logo, photos, videos, text, menu, list of services, prices, policies, social media, etc."></textarea>
+          </div>
+          <div class="field full">
+            <label for="designReferences">Apps, pages, or styles you like</label>
+            <textarea id="designReferences" name="Design references" placeholder="Paste links, app names, or describe the style. You can also send screenshots separately."></textarea>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-header">
+          <div>
+            <h2>Security, privacy, and data</h2>
+            <p class="section-description">Some apps handle sensitive information, payments, locations, or documents. It's important to know this from the start.</p>
+          </div>
+          <div class="section-number">12</div>
+        </div>
+
+        <div class="options">
+          <label class="choice"><input type="checkbox" name="Security and data" value="Personal data" /><span>Personal data<small>Name, phone, address, email.</small></span></label>
+          <label class="choice"><input type="checkbox" name="Security and data" value="Addresses" /><span>Addresses<small>Delivery, home visits, or customer location.</small></span></label>
+          <label class="choice"><input type="checkbox" name="Security and data" value="Payments" /><span>Payments<small>Card, receipts, purchase history.</small></span></label>
+          <label class="choice"><input type="checkbox" name="Security and data" value="Documents" /><span>Documents<small>ID, contracts, permits, or files.</small></span></label>
+          <label class="choice"><input type="checkbox" name="Security and data" value="Private photos" /><span>Private photos<small>Customer images, jobs, or evidence.</small></span></label>
+          <label class="choice"><input type="checkbox" name="Security and data" value="Roles and permissions" /><span>Roles and permissions<small>Different access for owner, employees, or customers.</small></span></label>
+          <label class="choice"><input type="checkbox" name="Security and data" value="Private content" /><span>Private content<small>Areas only for members or registered customers.</small></span></label>
+          <label class="choice"><input type="checkbox" name="Security and data" value="Not sure" /><span>Not sure<small>I need guidance.</small></span></label>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="field full">
+          <label for="privacyDetails">Is there any information that should be especially protected?</label>
+          <textarea id="privacyDetails" name="Sensitive or private information" placeholder="Example: customer addresses, private photos, payments, documents, medical information, information about minors, etc."></textarea>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-header">
+          <div>
+            <h2>Platforms and publishing</h2>
+            <p class="section-description">This helps determine whether it's better to start with a mobile app, a web app, an iPhone/Android app, or an internal version.</p>
+          </div>
+          <div class="section-number">13</div>
+        </div>
+
+        <div class="options">
+          <label class="choice"><input type="checkbox" name="Platforms" value="iPhone" /><span>iPhone<small>App for the App Store.</small></span></label>
+          <label class="choice"><input type="checkbox" name="Platforms" value="Android" /><span>Android<small>App for Google Play.</small></span></label>
+          <label class="choice"><input type="checkbox" name="Platforms" value="Web app" /><span>Web app<small>Works from a browser and can be opened on a phone.</small></span></label>
+          <label class="choice"><input type="checkbox" name="Platforms" value="iPad / tablet" /><span>iPad / tablet<small>Comfortable design for large screens.</small></span></label>
+          <label class="choice"><input type="checkbox" name="Platforms" value="Web admin panel" /><span>Web admin panel<small>To manage the app from a computer.</small></span></label>
+          <label class="choice"><input type="checkbox" name="Platforms" value="Internal use only" /><span>Internal use only<small>Not necessarily visible to the public.</small></span></label>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="field-grid">
+          <div class="field">
+            <label for="launchTime">When would you like to have a first version?</label>
+            <select id="launchTime" name="Desired time for first version">
+              <option value="">Select</option>
+              <option>As soon as possible</option>
+              <option>In 2 to 4 weeks</option>
+              <option>In 1 to 2 months</option>
+              <option>In 3 months or more</option>
+              <option>I don't have an exact date</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="priority">Main priority</label>
+            <select id="priority" name="Main priority">
+              <option value="">Select</option>
+              <option>That it's easy to use</option>
+              <option>That it sells more</option>
+              <option>That it looks very professional</option>
+              <option>That it automates processes</option>
+              <option>That it launches quickly</option>
+              <option>That it's scalable to grow later</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="launchDetails">Is there a date, event, or important season for launching?</label>
+            <textarea id="launchDetails" name="Important dates or events" placeholder="Example: before Christmas, before a trade show, before opening a new location, etc."></textarea>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-header">
+          <div>
+            <h2>Final ideas</h2>
+            <p class="section-description">Here you can explain anything that didn't fit in the previous questions.</p>
+          </div>
+          <div class="section-number">14</div>
+        </div>
+
+        <div class="field-grid">
+          <div class="field full">
+            <label for="mustHave">What things are mandatory for you?</label>
+            <textarea id="mustHave" name="Must-have" placeholder="Features or details the app must absolutely have."></textarea>
+          </div>
+          <div class="field full">
+            <label for="avoid">What things do you NOT want in the app?</label>
+            <textarea id="avoid" name="Things to avoid" placeholder="Example: I don't want it to be complicated, I don't want mandatory registration, I don't want payments for now, etc."></textarea>
+          </div>
+          <div class="field full">
+            <label for="extraNotes">Additional notes</label>
+            <textarea id="extraNotes" name="Additional notes" placeholder="Tell us any idea, question, concern, or example you have in mind."></textarea>
+          </div>
+        </div>
+      </section>
+
+      <section class="actions-panel" aria-label="Final actions">
+        <div>
+          <h2>Summary ready to send</h2>
+          <p>When you're done, you can copy the answers, download them as a text file, or print/save as PDF.</p>
+        </div>
+        <div class="action-buttons">
+          <button class="button primary" type="button" id="emailBtn">Send by email</button>
+          <button class="button light" type="button" id="copyBtn">Copy answers</button>
+          <button class="button dark-outline" type="button" id="downloadBtn">Download TXT</button>
+          <button class="button dark-outline" type="button" id="printBtn">Save PDF</button>
+        </div>
+      </section>
+    </form>
+
+    <footer>
+      Questionnaire created to organize an app idea before starting development.
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Ready</div>
+
+  <script>
+    // Replace this with your Formspree endpoint (https://formspree.io/f/YOUR_ID)
+    const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mvzjdbqb';
+
+    const form = document.getElementById('formulario');
+    const progressBar = document.getElementById('progressBar');
+    const toast = document.getElementById('toast');
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    const STORAGE_KEY = 'cuestionarioAppNegocioProgresoEN';
+
+    function saveProgress() {
+      const data = {};
+      form.querySelectorAll('input[type="text"], input[type="email"], input[type="url"], input[type="tel"], textarea, select').forEach(field => {
+        if (field.id) data[field.id] = field.value;
+      });
+
+      const checkboxGroups = {};
+      form.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+        if (!checkboxGroups[cb.name]) checkboxGroups[cb.name] = [];
+        if (cb.checked) checkboxGroups[cb.name].push(cb.value);
+      });
+      data.__checkboxes = checkboxGroups;
+
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    function restoreProgress() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+
+      let data;
+      try {
+        data = JSON.parse(raw);
+      } catch (error) {
+        return;
+      }
+
+      Object.entries(data).forEach(([key, value]) => {
+        if (key === '__checkboxes') return;
+        const field = document.getElementById(key);
+        if (field) field.value = value;
+      });
+
+      const checkboxGroups = data.__checkboxes || {};
+      Object.entries(checkboxGroups).forEach(([name, values]) => {
+        form.querySelectorAll(`input[type="checkbox"][name="${CSS.escape(name)}"]`).forEach(cb => {
+          cb.checked = values.includes(cb.value);
+        });
+      });
+    }
+
+    function getFormSummary() {
+      const formData = new FormData(form);
+      const grouped = {};
+
+      for (const [key, value] of formData.entries()) {
+        const cleanValue = String(value).trim();
+        if (!cleanValue) continue;
+        if (!grouped[key]) grouped[key] = [];
+        grouped[key].push(cleanValue);
+      }
+
+      const businessName = document.getElementById('businessName').value.trim() || 'No name provided';
+      const date = new Date().toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      });
+
+      let text = `APP QUESTIONNAIRE\nBusiness: ${businessName}\nDate: ${date}\n\n`;
+
+      Object.entries(grouped).forEach(([key, values]) => {
+        text += `${key}:\n`;
+        if (values.length === 1) {
+          text += `${values[0]}\n\n`;
+        } else {
+          values.forEach(value => text += `- ${value}\n`);
+          text += `\n`;
+        }
+      });
+
+      if (Object.keys(grouped).length === 0) {
+        text += 'No answers have been filled in yet.\n';
+      }
+
+      return text;
+    }
+
+    async function copySummary() {
+      const text = getFormSummary();
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast('Answers copied');
+      } catch (error) {
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        showToast('Answers copied');
+      }
+    }
+
+    function downloadSummary() {
+      const text = getFormSummary();
+      const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const businessName = document.getElementById('businessName').value.trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9áéíóúñü]+/gi, '-')
+        .replace(/^-|-$/g, '') || 'app-questionnaire';
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${businessName}-app-answers.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('File downloaded');
+    }
+
+    async function sendByEmail() {
+      if (FORMSPREE_ENDPOINT.includes('YOUR_ID')) {
+        showToast('Email sending isn\'t configured yet');
+        return;
+      }
+
+      const businessName = document.getElementById('businessName').value.trim() || 'No name provided';
+      const payload = new FormData();
+      payload.append('_subject', `App questionnaire - ${businessName}`);
+      payload.append('Full summary', getFormSummary());
+
+      const emailBtn = document.getElementById('emailBtn');
+      emailBtn.disabled = true;
+      const originalLabel = emailBtn.textContent;
+      emailBtn.textContent = 'Sending...';
+
+      try {
+        const response = await fetch(FORMSPREE_ENDPOINT, {
+          method: 'POST',
+          body: payload,
+          headers: { Accept: 'application/json' }
+        });
+        showToast(response.ok ? 'Sent by email' : "Couldn't send, try again");
+      } catch (error) {
+        showToast("Couldn't send, check your connection");
+      } finally {
+        emailBtn.disabled = false;
+        emailBtn.textContent = originalLabel;
+      }
+    }
+
+    function updateProgress() {
+      const fields = Array.from(form.querySelectorAll('input[type="text"], input[type="email"], input[type="url"], input[type="tel"], textarea, select'));
+      const checkGroups = Array.from(new Set(Array.from(form.querySelectorAll('input[type="checkbox"]')).map(input => input.name)));
+      const total = fields.length + checkGroups.length;
+      let completed = 0;
+
+      fields.forEach(field => {
+        if (field.value.trim()) completed += 1;
+      });
+
+      checkGroups.forEach(name => {
+        if (form.querySelector(`input[type="checkbox"][name="${CSS.escape(name)}"]:checked`)) completed += 1;
+      });
+
+      const percent = total ? Math.round((completed / total) * 100) : 0;
+      progressBar.style.width = `${percent}%`;
+    }
+
+    form.addEventListener('input', updateProgress);
+    form.addEventListener('change', updateProgress);
+    form.addEventListener('input', saveProgress);
+    form.addEventListener('change', saveProgress);
+
+    document.getElementById('emailBtn').addEventListener('click', sendByEmail);
+    document.getElementById('copyBtn').addEventListener('click', copySummary);
+    document.getElementById('downloadBtn').addEventListener('click', downloadSummary);
+    document.getElementById('printBtn').addEventListener('click', () => window.print());
+    document.getElementById('printTop').addEventListener('click', () => window.print());
+
+    restoreProgress();
+    updateProgress();
+  </script>
+</body>
+</html>
