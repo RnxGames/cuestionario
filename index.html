@@ -1161,6 +1161,49 @@
       setTimeout(() => toast.classList.remove('show'), 2200);
     }
 
+    const STORAGE_KEY = 'cuestionarioAppNegocioProgreso';
+
+    function saveProgress() {
+      const data = {};
+      form.querySelectorAll('input[type="text"], input[type="email"], input[type="url"], input[type="tel"], textarea, select').forEach(field => {
+        if (field.id) data[field.id] = field.value;
+      });
+
+      const checkboxGroups = {};
+      form.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+        if (!checkboxGroups[cb.name]) checkboxGroups[cb.name] = [];
+        if (cb.checked) checkboxGroups[cb.name].push(cb.value);
+      });
+      data.__checkboxes = checkboxGroups;
+
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    function restoreProgress() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+
+      let data;
+      try {
+        data = JSON.parse(raw);
+      } catch (error) {
+        return;
+      }
+
+      Object.entries(data).forEach(([key, value]) => {
+        if (key === '__checkboxes') return;
+        const field = document.getElementById(key);
+        if (field) field.value = value;
+      });
+
+      const checkboxGroups = data.__checkboxes || {};
+      Object.entries(checkboxGroups).forEach(([name, values]) => {
+        form.querySelectorAll(`input[type="checkbox"][name="${CSS.escape(name)}"]`).forEach(cb => {
+          cb.checked = values.includes(cb.value);
+        });
+      });
+    }
+
     function getFormSummary() {
       const formData = new FormData(form);
       const grouped = {};
@@ -1283,6 +1326,8 @@
 
     form.addEventListener('input', updateProgress);
     form.addEventListener('change', updateProgress);
+    form.addEventListener('input', saveProgress);
+    form.addEventListener('change', saveProgress);
 
     document.getElementById('emailBtn').addEventListener('click', sendByEmail);
     document.getElementById('copyBtn').addEventListener('click', copySummary);
@@ -1290,6 +1335,7 @@
     document.getElementById('printBtn').addEventListener('click', () => window.print());
     document.getElementById('printTop').addEventListener('click', () => window.print());
 
+    restoreProgress();
     updateProgress();
   </script>
 </body>
